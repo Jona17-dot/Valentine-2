@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine for Skyz</title>
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: pink;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        flex-direction: column;
+        text-align: center;
+    }
+    h1 {
+        font-size: 2em;
+        color: #d10000;
+        margin-bottom: 20px;
+    }
+    img {
+        width: 200px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+    .btn-container {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    button {
+        padding: 15px 25px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .yes-btn {
+        background-color: red;
+        color: white;
+    }
+    .no-btn {
+        background-color: white;
+        color: red;
+        border: 2px solid red;
+        position: relative;
+    }
+</style>
+</head>
+<body>
+    <h1>Skyz, will you be my Valentine? 💖</h1>
+    <img src="skyz.jpg" alt="Skyz Valentine Image">
+    <div class="btn-container">
+        <button class="yes-btn" onclick="goToRomance()">Yes 💌</button>
+        <button class="no-btn" id="noBtn">No 😢</button>
+    </div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+
+    // Dodging no button
+    noBtn.addEventListener('mouseenter', () => {
+        const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+        const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    });
+
+    function goToRomance() {
+        window.location.href = 'romance.html';
+    }
+</script>
+</body>
+</html>
