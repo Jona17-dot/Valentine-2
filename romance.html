@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Skyz ❤️</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(to bottom, #ffccd2, #ffd6c7);
+    font-family:'Arial', sans-serif;
+    overflow:hidden;
+    position:relative;
+}
+
+/* Paper effect */
+#paper{
+    width:90%;
+    max-width:500px;
+    min-height:300px;
+    background:#fff8e1;
+    padding:30px 25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    position:relative;
+    font-family:'Dancing Script', cursive;
+    color:#4d0000;
+    text-align:left;
+    z-index:2;
+}
+
+/* Love letter typing */
+#loveLetter{
+    font-size:1.2em;
+    line-height:1.5em;
+    white-space:pre-wrap;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    transform:rotate(-45deg);
+    opacity:0.7;
+    z-index:1;
+}
+.heart::before,.heart::after{
+    content:"";
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+.heart::before{top:-10px; left:0;}
+.heart::after{left:10px; top:0;}
+@keyframes float{
+    0%{top:100%;}
+    100%{top:-10%;}
+}
+#tapMusic {
+    position: fixed;      /* overlay on top */
+    top: 20px;            /* small gap from top */
+    left: 50%;            /* center horizontally */
+    transform: translateX(-50%);
+    font-size: 1em;
+    color: white;
+    text-shadow: 1px 1px 4px #000;
+    z-index: 10;          /* above everything */
+    pointer-events: none; /* doesn’t block clicks */
+    font-family: 'Arial', sans-serif;
+}
+</style>
+</head>
+<body>
+ <!-- Overlay Tap Anywhere text -->
+<div id="tapMusic">Tap Anywhere For Music 🎵</div>
+<div id="paper">
+    <div id="loveLetter"></div>
+    <p style="text-align:right; margin-top:20px;">— For you always ❤️</p>
+     <p style="text-align:right; margin-top:5px;">Jona</p>
+</div>
+
+<!-- Music -->
+<audio id="song" src="love.mp3" loop></audio>
+
+<script>
+// Create floating hearts
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animation=`float ${4+Math.random()*4}s linear infinite`;
+    document.body.appendChild(h);
+}
+
+// Love letter text
+const text = "Dear Skyz,\nFrom the moment I met you, my world changed.I still even remember ever joyful and sad moments in the little time we spent together.\nI just wantend to garantee to you that no matter what God brings to us,be it good or bad, You will always be my bestfriend and I will always priotilise you until the rest of the people post my pic with crying emogis\nFlowers will rot, Money gifts will be used up, Fancy things will perish, But our friendship will always be bold even though...........🥹\nMy Heaven On Earth.\nThanks for choosing me 💌\nForever yours.";
+let i = 0;
+const letterDiv = document.getElementById("loveLetter");
+
+function typeLetter(){
+    if(i < text.length){
+        letterDiv.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeLetter, 60);
+    }
+}
+
+// Start typing after small delay
+setTimeout(typeLetter, 500);
+
+// Play music on first tap anywhere
+const song = document.getElementById("song");
+document.body.addEventListener("click", () => {
+    song.play().catch(()=>{});
+}, {once:true});
+</script>
+
+</body>
+</html>
